@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#155eef" />
+  <title>VoiceSaathi — Your voice, your language</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark" aria-hidden="true">🎙️</div>
+      <div><h1>VoiceSaathi</h1><p id="tagline">Your voice, your language</p></div>
+      <span class="demo-tag">DEMO</span>
+    </header>
+
+    <section class="welcome card">
+      <p class="eyebrow" id="welcomeEyebrow">NAMASKARAM!</p>
+      <h2 id="welcomeTitle">How can I help you today?</h2>
+      <p id="welcomeText">Ask about weather, farming, crop prices or government schemes. Speak naturally in your language.</p>
+      <label for="languageSelect" id="languageLabel">Choose your language</label>
+      <select id="languageSelect">
+        <option value="te-IN">తెలుగు (Telugu)</option>
+        <option value="hi-IN">हिन्दी (Hindi)</option>
+        <option value="ta-IN">தமிழ் (Tamil)</option>
+        <option value="kn-IN">ಕನ್ನಡ (Kannada)</option>
+        <option value="en-IN">English</option>
+      </select>
+    </section>
+
+    <section class="voice-panel card">
+      <div class="status-row">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusText" aria-live="polite">Ready to listen</span>
+      </div>
+      <button id="micButton" class="mic-button" type="button" aria-label="Start speaking">
+        <span class="mic-icon">🎤</span>
+        <span id="micLabel">Tap to speak</span>
+      </button>
+      <p class="hint" id="voiceHint">Allow microphone access when your browser asks.</p>
+      <div id="errorMessage" class="error" role="alert" hidden></div>
+    </section>
+
+    <section id="transcriptCard" class="card result-card" hidden>
+      <h3 id="heardHeading">I heard</h3>
+      <p id="transcriptText" class="transcript"></p>
+      <p id="confirmPrompt" class="small-note">Is this what you said?</p>
+      <div class="button-row">
+        <button id="confirmButton" class="primary-button" type="button">Yes, continue</button>
+        <button id="retryButton" class="secondary-button" type="button">Try again</button>
+      </div>
+    </section>
+
+    <section id="answerCard" class="card result-card" hidden>
+      <div class="answer-heading"><span>💬</span><h3 id="answerHeading">VoiceSaathi says</h3></div>
+      <p id="answerText" class="answer-text" aria-live="polite"></p>
+      <p class="demo-disclaimer" id="demoDisclaimer">Demo response — check official sources for current information.</p>
+      <div class="button-row">
+        <button id="repeatButton" class="primary-button" type="button">🔊 Repeat</button>
+        <button id="anotherButton" class="secondary-button" type="button">Ask another question</button>
+      </div>
+    </section>
+
+    <section class="card examples">
+      <h3 id="examplesHeading">Try asking</h3>
+      <div class="example-grid">
+        <button class="example-chip" data-question="Will it rain in my village tomorrow?">🌦️ <span>Weather tomorrow</span></button>
+        <button class="example-chip" data-question="What is today's rice market price?">🌾 <span>Rice market price</span></button>
+        <button class="example-chip" data-question="Tell me about farmer government schemes">🏛️ <span>Farmer schemes</span></button>
+        <button class="example-chip" data-question="How can I improve my crop production?">🌱 <span>Crop guidance</span></button>
+      </div>
+    </section>
+
+    <section class="card history">
+      <div class="history-title"><h3 id="historyHeading">Recent conversations</h3><button id="clearHistory" class="text-button" type="button">Clear</button></div>
+      <div id="historyList"><p class="small-note">Your recent questions will appear here.</p></div>
+    </section>
+
+    <footer>Made for everyday access to information • VoiceSaathi prototype</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
